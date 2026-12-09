@@ -1,6 +1,8 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { groups, tools } from './data';
 
+const LabPage = lazy(() => import('./pages/LabPage'));
+
 const pages = {
   excalidraw: lazy(() => import('./pages/DiagramPages').then((m) => ({ default: m.ExcalidrawPage }))),
   mermaid: lazy(() => import('./pages/DiagramPages').then((m) => ({ default: m.MermaidPage }))),
@@ -66,6 +68,9 @@ function Catalog() {
           <div><b>6</b><span>групп инструментов</span></div>
           <div><b>lazy</b><span>тяжёлые сцены — по клику</span></div>
         </div>
+        <a className="hero-lab-link" href="#/lab">
+          Практики и 5 комбинаций <span>→</span>
+        </a>
       </header>
 
       <div className="catalog-tools">
@@ -120,6 +125,14 @@ export default function App() {
   const match = hash.match(/^tool\/([^/]+)/);
   const id = match?.[1];
   const Page = id ? pages[id] : null;
+
+  if (hash === 'lab' || hash === 'lab/') {
+    return (
+      <Suspense fallback={<div className="page-loading">Загружаю практики…</div>}>
+        <LabPage />
+      </Suspense>
+    );
+  }
 
   if (Page) {
     return (

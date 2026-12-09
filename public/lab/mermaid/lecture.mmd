@@ -1,0 +1,12 @@
+flowchart TD
+  Q["Что хранит переменная?"] --> F{"Есть дробная часть?"}
+  F -->|нет| R{"Больше 2,1 млрд?"}
+  R -->|нет| I["int<br/>2,27 нс"]
+  R -->|да| L["long<br/>2,16 нс"]
+  F -->|да| M{"Нужна точная десятичная арифметика?"}
+  M -->|да| D["decimal<br/>13,38 нс"]
+  M -->|нет| B["double<br/>2,81 нс"]
+  classDef integer fill:#ccfbf1,stroke:#0f766e,color:#134e4a
+  classDef real fill:#fef3c7,stroke:#b45309,color:#78350f
+  class I,L integer
+  class D,B real

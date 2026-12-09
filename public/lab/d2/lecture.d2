@@ -1,0 +1,38 @@
+direction: down
+q: "Что хранит переменная?" {
+  shape: rectangle
+  style.fill: "#e0f2fe"
+  style.stroke: "#0369a1"
+}
+fraction: "Есть дробная часть?" {
+  shape: diamond
+}
+q -> fraction
+i: "Целые числа" {
+  shape: rectangle
+  style.fill: "#ccfbf1"
+  style.stroke: "#0f766e"
+}
+f: "Дробные числа" {
+  shape: rectangle
+  style.fill: "#fef3c7"
+  style.stroke: "#b45309"
+}
+fraction -> i: "нет"
+fraction -> f: "да"
+int: "int\n2,27 нс" {
+  style.fill: "#f0fdfa"
+}
+long: "long\n2,16 нс" {
+  style.fill: "#f0fdfa"
+}
+decimal: "decimal\n13,38 нс" {
+  style.fill: "#fffbeb"
+}
+double: "double\n2,81 нс" {
+  style.fill: "#fffbeb"
+}
+i -> int: "до 2,1 млрд"
+i -> long: "больше"
+f -> decimal: "деньги"
+f -> double: "наука"
