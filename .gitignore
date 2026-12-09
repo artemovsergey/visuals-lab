@@ -1,0 +1,9 @@
+node_modules/
+.tools/
+bench/Bench/bin/
+bench/Bench/obj/
+motion-canvas/node_modules/
+manim/media/
+*.log
+dist/
+manim/.cache/

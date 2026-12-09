@@ -1,0 +1,6 @@
+{"n":20000000,"unit":"ns/op","results":[
+  {"type":"int","ns":2.2742},
+  {"type":"long","ns":2.1582},
+  {"type":"double","ns":2.8087},
+  {"type":"decimal","ns":13.3757}
+]}
