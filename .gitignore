@@ -7,3 +7,4 @@ manim/media/
 *.log
 dist/
 manim/.cache/
+__pycache__/
