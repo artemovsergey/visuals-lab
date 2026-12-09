@@ -1,0 +1,22 @@
+direction: right
+customers: {
+  shape: sql_table
+  id: int
+  name: varchar
+}
+orders: {
+  shape: sql_table
+  id: int
+  customer_id: int
+  total: decimal
+  status: varchar
+}
+order_items: {
+  shape: sql_table
+  id: int
+  order_id: int
+  sku: varchar
+  qty: int
+}
+customers.id -> orders.customer_id
+orders.id -> order_items.order_id

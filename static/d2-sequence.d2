@@ -1,0 +1,9 @@
+shape: sequence_diagram
+Student -> API: POST /orders
+API -> DB: INSERT order
+DB -> API: id = 42
+API -> Student: 201 Created
+Student -> API: GET /orders/42
+API -> DB: SELECT
+DB -> API: row
+API -> Student: 200 OK
