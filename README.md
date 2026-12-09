@@ -4,6 +4,8 @@
 
 Данные: реальный benchmark .NET 10 Release, 20 млн операций.
 
+**Открыть:** https://artemovsergey.github.io/visuals-lab/
+
 ## Разделы
 
 - статические схемы: Excalidraw, Mermaid, D2, tldraw;
